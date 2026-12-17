@@ -7,7 +7,7 @@ All `/difficultyex` commands require **permission level 2**. These commands chan
 | Command | Result |
 | --- | --- |
 | `/difficultyex validate` | Checks active server registry rules, patterns and formula syntax without changing settings |
-| `/difficultyex inspect <target>` | Reports a mob's level, fractional health, armor and attack attribute |
+| `/difficultyex inspect <target>` | Reports the entity ID, level, fractional health, armor, attack and DifficultyEx health modifier. A modifier of 1.6 adds 160% of base health before attribute limits |
 | `/difficultyex set <target> <level>` | Assigns a level from 1 to the configured `maximumLevel` (default 1,000,000) and updates scaling while preserving health percentage |
 
 ## Examples

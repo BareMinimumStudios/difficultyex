@@ -36,6 +36,8 @@ class DifficultyExConfig : Config(DifficultyEx.id("config")) {
 
     @Translatable.Name("Mob rules")
     val mobs = ConfigGroup("mobs", true)
+    @Translatable.Desc("Entity IDs or patterns that override the mob blacklist for initial scaling.")
+    var forceScaling = ValidatedString().toList()
     var mobBlacklist = ValidatedString().toList()
     @Translatable.Desc("Minimum levels by entity ID or regex. Use positive levels; remove a rule to disable it.")
     var entityStartingLevels = ValidatedStringMap(emptyMap(), ValidatedString(), ValidatedInt(1, Int.MAX_VALUE, 1))
@@ -78,7 +80,7 @@ class DifficultyExConfig : Config(DifficultyEx.id("config")) {
     fun toSnapshot() = DifficultySettings(
         startingLevel.get(), maximumLevel.get(), playerRadius.get(), playerLevelFormula.get(),
         averageDecrement.get(), averageIncrement.get(),
-        mobBlacklist.get(), entityStartingLevels.get(), entityMaximumLevels.get(),
+        forceScaling.get(), mobBlacklist.get(), entityStartingLevels.get(), entityMaximumLevels.get(),
         dimensionStartingLevels.get(), dimensionMaximumLevels.get(),
         biomeStartingLevels.get(), biomeMaximumLevels.get(),
         structureRadius.get(), structureStartingLevels.get(), structureMaximumLevels.get(),

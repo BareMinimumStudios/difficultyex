@@ -7,4 +7,4 @@
 - [Operator commands](COMMANDS.md)
 - [Development](../DEVELOPMENT.md) · [Publishing](RELEASING.md)
 - [Changelog](../CHANGELOG.md)
-- [CurseForge page copy](CURSEFORGE.md) · [Modrinth page copy](MODRINTH.md)
+- [CurseForge and Modrinth description](MOD_PAGE.md)

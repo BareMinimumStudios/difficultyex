@@ -34,6 +34,9 @@ public final class DifficultyExNameplates {
         Player viewer = Minecraft.getInstance().player;
         if (viewer == null || viewer.isSpectator() || !Minecraft.renderNames()) return false;
 
+        int distance = Math.max(0, settings.getNameplateDistance());
+        if (viewer.distanceToSqr(mob) > (double) distance * distance) return false;
+
         // Our level-label override must not bypass vanilla team name-tag policies
         // (NEVER, HIDE_FOR_OTHER_TEAMS, HIDE_FOR_OWN_TEAM) or invisibility.
         Team mobTeam = mob.getTeam();
@@ -46,8 +49,6 @@ public final class DifficultyExNameplates {
             return false;
         }
 
-        int distance = Math.max(0, settings.getNameplateDistance());
-        if (viewer.distanceToSqr(mob) > (double) distance * distance) return false;
         if (!viewer.hasLineOfSight(mob)) return false;
 
         var blacklist = settings.getNameplateBlacklist();

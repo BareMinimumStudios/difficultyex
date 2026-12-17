@@ -33,7 +33,9 @@ object DifficultyExCommands {
                                     "${mob.name.string}: level $level, " +
                                         "health ${mob.health}/${mob.maxHealth}, " +
                                         "armor ${mob.armorValue} (attribute ${mob.getAttributeValue(Attributes.ARMOR)}), " +
-                                        "attack ${mob.attributes.getInstance(Attributes.ATTACK_DAMAGE)?.value ?: "n/a"}"
+                                        "attack ${mob.attributes.getInstance(Attributes.ATTACK_DAMAGE)?.value ?: "n/a"}, " +
+                                        "id ${BuiltInRegistries.ENTITY_TYPE.getKey(mob.type)}, " +
+                                        "DifficultyEx health modifier ${DifficultyEx.healthBoost(mob)}"
                                 )
                             }, false)
                             level

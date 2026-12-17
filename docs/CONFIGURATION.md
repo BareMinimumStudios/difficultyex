@@ -31,6 +31,7 @@ PlayerEx progression levels are separate from vanilla XP levels. Spectators do n
 | `armorPerLevel` | `0.08` | Armor increase per level |
 | `damagePerLevel` | `0.1` | Attack-attribute increase per level |
 | `experiencePerLevel` | `0.1` | Base XP reward increase per level |
+| `forceScaling` | `[]` | Entity IDs or whole-ID patterns that override `mobBlacklist` for initial level assignment. All other scaling rules still apply. |
 | `mobBlacklist` | `[]` | Entity IDs or patterns excluded from initial level assignment |
 
 Positive rates scale from the base attribute using the mob level: level 20 with health rate 0.08 has a nominal health multiplier of `1 + 20 × 0.08 = 2.6`. Vanilla and other mods' attribute limits still apply. Non-positive health, armor and damage rates disable that boost. Non-finite rates are guarded. XP still follows vanilla kill eligibility and enchantment adjustments. PlayerEx can additionally discard orbs through its chunk XP reduction; collectible XP may therefore be lower than DifficultyEx's computed base reward. Mending can consume surviving XP for repairs before leftover XP reaches the player.

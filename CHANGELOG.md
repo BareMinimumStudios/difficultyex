@@ -6,6 +6,17 @@ All notable changes to DifficultyEx are documented here. This project follows
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-17
+
+### Added
+
+- Use `forceScaling` to make exceptions to the mob blacklist.
+- Inspect a mob’s registry ID and active DifficultyEx health modifier with `/difficultyex inspect`.
+
+### Fixed
+
+- Extended nameplate visibility to renderers that use Minecraft’s entity name check without inheriting MobRenderer.
+
 ### Changed
 
 - Updated the project license to The Bare Minimum License v1.1.
@@ -50,6 +61,7 @@ All notable changes to DifficultyEx are documented here. This project follows
 
 - Fixed Crunch missing from the packaged mod.
 
-[Unreleased]: https://github.com/BareMinimumStudios/difficultyex/compare/1.1.1%2B1.21.1...1.21.1
+[Unreleased]: https://github.com/BareMinimumStudios/difficultyex/compare/1.1.2%2B1.21.1...1.21.1
+[1.1.2]: https://github.com/BareMinimumStudios/difficultyex/releases/tag/1.1.2%2B1.21.1
 [1.1.1]: https://github.com/BareMinimumStudios/difficultyex/releases/tag/1.1.1%2B1.21.1
 [1.1.0]: https://www.curseforge.com/minecraft/mc-mods/difficultyex/files/all

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/difficultyex-header.png" alt="Difficulty EX" width="100%">
+<img src="docs/assets/difficultyex-header.webp" alt="Difficulty EX" width="100%">
 
 [![License: BML 1.1](https://img.shields.io/badge/LICENSE-BML--1.1-FFFFFF?style=for-the-badge&labelColor=1A1A1A)](LICENSE)
 [![Build](https://img.shields.io/github/actions/workflow/status/BareMinimumStudios/difficultyex/build.yml?branch=1.21.1&style=for-the-badge&label=BUILD&labelColor=1A1A1A)](https://github.com/BareMinimumStudios/difficultyex/actions/workflows/build.yml)
@@ -12,25 +12,31 @@
 
 </div>
 
-## Make the world grow with your players
+DifficultyEx gives Minecraft mobs levels based on nearby players’ **PlayerEx progression**. Keep the starting plains easy, give the Nether a level range of 20–60, and make an ancient city dangerous even for experienced players.
 
-DifficultyEx adds configurable MMORPG-style mob levels built around PlayerEx. Set gentler limits for a starting biome, raise the stakes in the Nether, or give a dungeon its own level range.
+## How a mob gets its level
 
-Nearby players' PlayerEx levels determine new mob levels. DifficultyEx scales maximum health, armor, melee attack damage, and base XP rewards. Optional nameplates show a mob's level, a health bar, and current/max HP.
+When a new mob loads, DifficultyEx applies your formula to each nearby player’s PlayerEx level and averages the results. Spectators are excluded. By default, players within 100 blocks count and the result can vary by up to three levels in either direction.
 
-Download **DifficultyEx** for Minecraft **1.21.1** on [Modrinth](https://modrinth.com/mod/qdJ4GLvL/versions) or [CurseForge](https://www.curseforge.com/minecraft/mc-mods/difficultyex/files/all). Choose the build for **Fabric** or **NeoForge**.
+For example, players at levels 10 and 20 give a starting average of 15. With the default variation, the mob rolls 12–18. A Nether minimum of 20 raises any of those rolls to 20. The mob keeps its level when players leave or the server restarts.
 
-## What you can configure
+## What you can customize
 
-| Feature | Your controls |
-| --- | --- |
-| Player progression | PlayerEx level formula, nearby-player radius and random variation |
-| Areas | Minimum and maximum levels by dimension, biome and loaded structure |
-| Individual mobs | Minimum and maximum levels by entity ID or regular expression, plus a blacklist for initial scaling |
-| Combat and rewards | Health, armor, attack damage and XP rates |
-| Nameplates | Level, health bar, HP text, range, hostile-only display and blacklist |
+- **Area difficulty.** Set floors and caps by dimension, biome, loaded structure, or mob ID. The highest floor and lowest cap apply. The cap wins if they conflict.
+- **Mob exceptions.** Exclude a whole group with `mobBlacklist`, then use `forceScaling` to let selected mobs in that group scale normally.
+- **Combat and rewards.** Adjust maximum health, armor, melee attack damage, and base XP independently. At the default health rate, a level 20 zombie with 20 base HP has 52 maximum HP.
+- **Personal nameplates.** Choose level text, a ten-segment health bar, and numeric HP independently. Each player can limit the range, show only hostile mobs, or hide specific types.
 
-Mobs keep their assigned level when saved and reloaded. The server controls mob scaling, and each client controls its nameplate preferences.
+## Example for a modpack
+
+To scale Ignis while excluding other Cataclysm mobs, merge these entries into the existing settings. They apply to new level assignments.
+
+```json5
+mobBlacklist: ["cataclysm:.*"],
+forceScaling: ["cataclysm:ignis"],
+```
+
+The exception still follows your level limits and stat rates. It works with Minecraft mob attributes. Custom boss bars and scripted attacks can use their own rules.
 
 ## Install
 
@@ -62,7 +68,7 @@ All administration commands require permission level 2.
 | Command | Purpose |
 | --- | --- |
 | `/difficultyex validate` | Check active rules, entity patterns and formula syntax |
-| `/difficultyex inspect <target>` | Read a mob's level, health and combat attributes |
+| `/difficultyex inspect <target>` | Read the mob ID, level, health modifier and combat stats |
 | `/difficultyex set <target> <level>` | Change a mob's level while preserving its health percentage |
 
 See [commands and selectors](docs/COMMANDS.md).
@@ -72,7 +78,7 @@ See [commands and selectors](docs/COMMANDS.md).
 - [Documentation hub](docs/README.md)
 - [Installation](docs/INSTALLATION.md) · [Configuration](docs/CONFIGURATION.md) · [Commands](docs/COMMANDS.md)
 - [Development](DEVELOPMENT.md) · [Changelog](CHANGELOG.md)
-- [CurseForge page copy](docs/CURSEFORGE.md) · [Modrinth page copy](docs/MODRINTH.md)
+- [CurseForge and Modrinth description](docs/MOD_PAGE.md)
 - [Report an issue](https://github.com/BareMinimumStudios/difficultyex/issues) · [Bare Minimum Studios](https://github.com/BareMinimumStudios) · [Discord](https://discord.gg/pcRw79hwey)
 
 Code and artwork use [The Bare Minimum License v1.1](LICENSE). The [inherited MIT notice](docs/ORIGINAL_MIT_LICENSE.txt) is retained for historical portions.

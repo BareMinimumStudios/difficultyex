@@ -25,7 +25,7 @@ class DifficultyExConfigSyncMetadataTest {
     )
     private val serverFields = setOf(
         "startingLevel", "maximumLevel", "playerRadius", "playerLevelFormula",
-        "averageDecrement", "averageIncrement", "mobBlacklist",
+        "averageDecrement", "averageIncrement", "mobBlacklist", "forceScaling",
         "entityStartingLevels", "entityMaximumLevels",
         "dimensionStartingLevels", "dimensionMaximumLevels",
         "biomeStartingLevels", "biomeMaximumLevels",

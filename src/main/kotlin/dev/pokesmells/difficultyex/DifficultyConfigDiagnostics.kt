@@ -29,6 +29,7 @@ object DifficultyConfigDiagnostics {
         registryRules("structureMaximumLevels", settings.structureMaximumLevels, structures)
         patterns("entityStartingLevels", settings.entityStartingLevels.keys)
         patterns("entityMaximumLevels", settings.entityMaximumLevels.keys)
+        patterns("forceScaling", settings.forceScaling)
         patterns("mobBlacklist", settings.mobBlacklist)
         patterns("nameplateBlacklist (server copy)", settings.nameplateBlacklist)
         runCatching { Crunch.compileExpression(settings.playerLevelFormula, ExpressionEnv().setVariableNames("x")) }

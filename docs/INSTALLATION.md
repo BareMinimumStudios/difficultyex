@@ -34,4 +34,4 @@ Fabric requires Loader **0.20 or newer**; **0.20.1** is tested. NeoForge **21.1.
 
 Choose the file for Minecraft 1.21.1 and your loader.
 
-This release uses vanilla nameplates. GeckoLib renderer hooks, Traveler's Titles labels and old nameplate color/scale/offset controls are not included.
+This release uses vanilla nameplate rendering, including custom renderers that delegate to Minecraft's entity name check. Renderers that draw entirely separate labels or boss bars control their own display.

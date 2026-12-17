@@ -8,6 +8,7 @@ data class DifficultySettings(
     val playerLevelFormula: String = "x",
     val averageDecrement: Int = 3,
     val averageIncrement: Int = 3,
+    val forceScaling: List<String> = emptyList(),
     val mobBlacklist: List<String> = emptyList(),
     val entityStartingLevels: Map<String, Int> = emptyMap(),
     val entityMaximumLevels: Map<String, Int> = emptyMap(),

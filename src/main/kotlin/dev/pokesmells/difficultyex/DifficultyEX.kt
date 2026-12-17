@@ -49,7 +49,7 @@ object DifficultyEx {
         }
         val cfg = settings
         val mobId = BuiltInRegistries.ENTITY_TYPE.getKey(mob.type).toString()
-        if (cfg.mobBlacklist.any { match(it, mobId) }) return
+        if (cfg.mobBlacklist.any { match(it, mobId) } && cfg.forceScaling.none { match(it, mobId) }) return
         val expr = expressions.computeIfAbsent(cfg.playerLevelFormula) {
             runCatching { Crunch.compileExpression(it, ExpressionEnv().setVariableNames("x")) }
                 .onFailure { error -> logger.warn("Invalid difficulty formula: {}", it, error) }
@@ -100,6 +100,9 @@ object DifficultyEx {
             (mob as MobLevelAccess).difficultyExGetLevel(),
             settings.experiencePerLevel
         )
+
+    fun healthBoost(mob: Mob): Double =
+        mob.attributes.getInstance(Attributes.MAX_HEALTH)?.getModifier(maxHealthModifier)?.amount() ?: 0.0
 
     private fun applyAttributes(mob: Mob, level: Int, heal: Boolean) {
         val cfg = settings
