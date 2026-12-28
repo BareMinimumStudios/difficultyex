@@ -6,7 +6,7 @@ import sys
 import tempfile
 import unittest
 
-from prepare_release import NOTES_PATH, prepare, verify
+from prepare_release import NOTES_PATH, build_dir, prepare, resolve, stage, verify
 
 
 class ReleasePreflightTest(unittest.TestCase):
@@ -14,11 +14,50 @@ class ReleasePreflightTest(unittest.TestCase):
         workflow = Path(__file__).resolve().parents[1] / "workflows" / "publish.yml"
         lines = workflow.read_text(encoding="utf-8").splitlines()
         expected = "fzzy-config(required){modrinth:hYykXjDp}{curseforge:1005914}"
-        for loader in ("Fabric", "NeoForge"):
-            start = lines.index(f"      - name: Publish {loader}") + 1
-            end = next(i for i in range(start, len(lines)) if lines[i].startswith("      - name:"))
-            dependencies = [line.strip() for line in lines[start:end] if "fzzy-config(" in line]
-            self.assertEqual(dependencies, [expected], loader)
+        dependencies = [line.strip() for line in lines if "fzzy-config(" in line]
+        self.assertEqual(dependencies, [expected])
+        self.assertIn("        loader: ${{ fromJSON(needs.build.outputs.loaders) }}", lines)
+
+    def test_loader_selection(self):
+        for mc, java, other in (("1.20.1", 17, "forge"), ("1.21.1", 21, "neoforge"), ("26.3", 25, "neoforge")):
+            self.assertEqual(resolve(mc), (java, ("fabric", other)))
+            for loader in ("fabric", other):
+                self.assertEqual(resolve(mc, loader), (java, (loader,)))
+            for invalid in {"forge", "neoforge", "invalid"} - {other}:
+                with self.assertRaises(ValueError):
+                    resolve(mc, invalid)
+        with self.assertRaises(ValueError):
+            resolve("1.20.2")
+
+    def test_prepare_and_stage_every_target(self):
+        for mc in ("1.20.1", "1.21.1", "26.3"):
+            java, loaders = resolve(mc)
+            output = self.root / build_dir(mc)
+            (output / "libs").mkdir(parents=True, exist_ok=True)
+            for loader in loaders:
+                (output / "libs" / f"DifficultyEx-1.1.0-{loader}-{mc}.jar").write_bytes(loader.encode())
+            manifest = prepare(self.root, "beta", mc)
+            self.assertEqual(java, manifest["java"])
+            self.assertEqual(f"1.1.0+{mc}", manifest["version"])
+            (output / "release/manifest.json").write_text(json.dumps(manifest))
+            folder = stage(self.root, mc)
+            self.assertEqual(2, len(list(folder.glob("*.jar"))))
+            self.assertIn(f"for Minecraft {mc}", (folder / "CHANGELOG.md").read_text())
+            sums = (folder / "SHA256SUMS.txt").read_text().splitlines()
+            self.assertEqual(3, len(sums))
+            for line in sums:
+                digest, name = line.split("  ")
+                self.assertEqual(digest, hashlib.sha256((folder / name).read_bytes()).hexdigest())
+            (folder / "unexpected.jar").touch()
+            with self.assertRaises(ValueError):
+                stage(self.root, mc)
+
+    def test_stage_rejects_modified_input(self):
+        manifest = prepare(self.root, "release")
+        (self.root / "build/release/manifest.json").write_text(json.dumps(manifest))
+        (self.root / manifest["artifacts"][0]["path"]).write_bytes(b"edited")
+        with self.assertRaises(ValueError):
+            stage(self.root, "1.21.1")
 
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory()
