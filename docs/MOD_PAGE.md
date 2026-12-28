@@ -10,7 +10,7 @@
 <a href="https://discord.com/invite/pcRw79hwey"><img src="https://raw.githubusercontent.com/BareMinimumStudios/difficultyex/1.21.1/docs/assets/community.webp" width="144" height="30" alt="Community"></a>
 </p>
 
-<p align="center"><strong>Minecraft 1.21.1 · Fabric or NeoForge · Java 21</strong></p>
+<p align="center"><strong>Minecraft 1.20.1 · 1.21.1 · 26.3 | Fabric · Forge · NeoForge</strong></p>
 
 <p align="center">
 <a href="https://github.com/BareMinimumStudios/difficultyex/issues"><img src="https://img.shields.io/github/issues/BareMinimumStudios/difficultyex?style=for-the-badge&amp;labelColor=191815&amp;color=9B3526" alt="Report an issue" height="28"></a>
@@ -30,8 +30,24 @@ For example, players at levels 10 and 20 give a starting average of 15. With the
 
 - **Area difficulty.** Set floors and caps by dimension, biome, loaded structure, or mob ID. The highest floor and lowest cap apply. The cap wins if they conflict.
 - **Mob exceptions.** Exclude a whole group with `mobBlacklist`, then use `forceScaling` to let selected mobs in that group scale normally.
-- **Combat and rewards.** Adjust maximum health, armor, melee attack damage, and base XP independently. At the default health rate, a level 20 zombie with 20 base HP has 52 maximum HP.
+- **Combat and rewards.** Adjust maximum health, armor, melee attack damage, and base XP independently.
 - **Personal nameplates.** Choose level text, a ten-segment health bar, and numeric HP independently. Each player can limit the range, show only hostile mobs, or hide specific types.
+
+## What does a level change in a fight?
+
+With the default rates, each level adds 8% of base health and armor, and 10% of base attack damage and XP. The bonuses add up against the base value. A mob with 20 HP and a reward of 5 XP looks like this before other mods or enchantments change the result.
+
+| Mob level | Maximum HP | Base XP dropped |
+| --- | --- | --- |
+| 10 | 36 | 10 |
+| 20 | 52 | 15 |
+| 40 | 84 | 25 |
+
+Want tougher fights without longer health bars? Set `healthPerLevel` to `0` and keep `damagePerLevel` at `0.1`. A mob with no base armor still has no armor after a percentage bonus.
+
+## Can two players use different nameplates?
+
+Yes. One player can show a level, a ten-segment bar and HP within 20 blocks. Another can show only the level of nearby hostile mobs. Open `/configure difficultyex`, turn on `nameplateHostileOnly`, and turn off `nameplateShowHealth` and `nameplateShowHealthText`. Select **Changes > Apply Changes**. Your choices leave everyone else’s display and the server’s combat rules alone.
 
 ## Can I scale just one boss?
 
@@ -46,10 +62,16 @@ The exception still follows your level limits and stat rates. It works with Mine
 
 ## Installation
 
-Install matching DifficultyEx builds and dependencies on each client and on the server for multiplayer. Install [PlayerEx 5.2.0](https://modrinth.com/mod/4UKlJSdk), [Data Attributes 3.2.0](https://modrinth.com/mod/KCGxOJsE), and [Fzzy Config](https://modrinth.com/mod/hYykXjDp). PlayerEx includes Remnant.
+| Minecraft | Choose one loader | Java |
+| --- | --- | --- |
+| 1.20.1 | Fabric or Forge | 17 |
+| 1.21.1 | Fabric or NeoForge | 21 |
+| 26.3 | Fabric or NeoForge | 25 |
 
-- **Fabric:** Fabric Loader 0.20+, Fabric API, and Fabric Language Kotlin.
-- **NeoForge:** The complete Kotlin for Forge distribution.
+Use the same game version and loader on the server and every client. Install [PlayerEx 5.2.0](https://modrinth.com/mod/4UKlJSdk), [Data Attributes 3.2.0](https://modrinth.com/mod/KCGxOJsE), and [Fzzy Config](https://modrinth.com/mod/hYykXjDp) for that version. PlayerEx includes Remnant.
+
+- **Fabric** also needs [Fabric API](https://modrinth.com/mod/P7dR8mSH) and [Fabric Language Kotlin](https://modrinth.com/mod/Ha28R6CL).
+- **Forge and NeoForge** need the matching complete [Kotlin for Forge](https://modrinth.com/mod/kotlin-for-forge) distribution.
 
 [Installation guide and tested versions](https://github.com/BareMinimumStudios/difficultyex/blob/1.21.1/docs/INSTALLATION.md)
 

@@ -8,6 +8,11 @@ All notable changes to DifficultyEx are documented here. This project follows
 
 ## [1.1.3] - 2026-12-28
 
+### Added
+
+- Build DifficultyEx for Minecraft 1.20.1 on Fabric and Forge, and 26.3 on Fabric and NeoForge.
+- Adapt mob persistence, XP rewards and client nameplates to each game version.
+
 ### Changed
 
 - Build against PlayerEx 5.2.0, Data Attributes 3.2.0 and Remnant 3.1.0. PlayerEx includes the required Remnant 3.0.1.

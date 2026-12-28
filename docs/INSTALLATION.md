@@ -2,36 +2,37 @@
 
 [Documentation](README.md) · [Configuration](CONFIGURATION.md)
 
-Use Minecraft **1.21.1**, **Java 21**, and matching loader builds of DifficultyEx and its dependencies. Install on the server and clients.
+| Minecraft | Choose one loader | Java |
+| --- | --- | --- |
+| 1.20.1 | Fabric or Forge | 17 |
+| 1.21.1 | Fabric or NeoForge | 21 |
+| 26.3 | Fabric or NeoForge | 25 |
 
-## Dependencies
+Use the same game version and loader on the server and every client. Install [PlayerEx 5.2.0](https://modrinth.com/mod/4UKlJSdk), [Data Attributes 3.2.0](https://modrinth.com/mod/KCGxOJsE), and [Fzzy Config](https://modrinth.com/mod/hYykXjDp) for that version. PlayerEx includes Remnant.
 
-These are the dependency versions pinned by this branch, not a promise that every newer version is compatible.
+- **Fabric** also needs [Fabric API](https://modrinth.com/mod/P7dR8mSH) and [Fabric Language Kotlin](https://modrinth.com/mod/Ha28R6CL).
+- **Forge and NeoForge** need the matching complete [Kotlin for Forge](https://modrinth.com/mod/kotlin-for-forge) distribution.
 
-| Dependency | Version | Fabric | NeoForge |
-| --- | --- | --- | --- |
-| [PlayerEx](https://modrinth.com/mod/4UKlJSdk) | 5.2.0 | Required | Required |
-| [Data Attributes](https://modrinth.com/mod/KCGxOJsE) | 3.2.0 | Required | Required |
-| [Fzzy Config](https://modrinth.com/mod/hYykXjDp) | 0.7.7 for the loader | Required | Required |
-| [Remnant](https://modrinth.com/mod/oLPaySSb) | 3.0.1 | Bundled in pinned PlayerEx | Bundled in pinned PlayerEx |
-| [Fabric API](https://modrinth.com/mod/P7dR8mSH) | 0.116.15+1.21.1 | Required | Not used |
-| [Fabric Language Kotlin](https://modrinth.com/mod/Ha28R6CL) | 1.13.7+kotlin.2.2.21 | Required | Not used |
-| [Kotlin for Forge](https://modrinth.com/mod/kotlin-for-forge) | 5.11.0 complete distribution | Not used | Required |
+## Build versions
 
-Remnant must be present at runtime; the pinned PlayerEx download supplies it as a nested JAR. Development builds compile against Remnant 3.1.0. Crunch is bundled. owo-lib is no longer required by DifficultyEx.
+| Minecraft | Fabric Loader | Fabric API | Fabric Language Kotlin | Other loader | Kotlin for Forge | Bundled Remnant |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1.20.1 | 0.20.1 | 0.92.12 | 1.13.7 | Forge 47.4.20 | 4.13.0 | 3.1.0 |
+| 1.21.1 | 0.20.1 | 0.116.15 | 1.13.7 | NeoForge 21.1.26 | 5.11.0 | 3.0.1 |
+| 26.3 | 0.20.1 | 0.168.0 | 1.14.4 | NeoForge 26.3.0.119 | 6.5.0 | 3.1.0 |
 
-Fabric requires Loader **0.20 or newer**; **0.20.1** is tested. NeoForge **21.1.256** is tested. Use matching loader files.
+Choose the 0.7.7 build of Fzzy Config for your game and loader. On 1.21.1, NeoForge 21.1.256 has also been tested. Crunch is bundled.
 
 ## Set up
 
 1. Stop the game or server and back up your world and configuration.
 2. Put one DifficultyEx JAR for your loader in `mods`. Remove older DifficultyEx JARs.
-3. Install the matching dependencies above. Use the complete Kotlin for Forge distribution for NeoForge.
+3. Install the matching dependencies above. Use the complete Kotlin for Forge distribution for Forge or NeoForge.
 4. Start once to generate `config/difficultyex/config.json5`.
 5. Configure the server and run `/difficultyex validate` as an operator.
 
 [Modrinth downloads](https://modrinth.com/mod/qdJ4GLvL/versions) · [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/difficultyex/files/all)
 
-Choose the file for Minecraft 1.21.1 and your loader.
+Choose the file for your Minecraft version and loader.
 
 This release uses vanilla nameplate rendering, including custom renderers that delegate to Minecraft's entity name check. Renderers that draw entirely separate labels or boss bars control their own display.

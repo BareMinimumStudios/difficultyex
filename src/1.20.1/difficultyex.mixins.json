@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.pokesmells.difficultyex.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": ["MobLevelMixin", "MobExperienceMixin"],
+  "client": ["client.EntityNameplateMixin"],
+  "injectors": {"defaultRequire": 1}
+}

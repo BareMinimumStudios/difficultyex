@@ -60,3 +60,41 @@ jobs:
             build/reports/tests/**
           if-no-files-found: warn
           retention-days: 14
+
+  ports:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - minecraft: "1.20.1"
+            java: 17
+            loader: forge
+          - minecraft: "26.3"
+            java: 25
+            loader: neoforge
+    name: Minecraft ${{ matrix.minecraft }} / Fabric + ${{ matrix.loader }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up toolchain and Gradle JVM
+        uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+        with:
+          distribution: temurin
+          java-version: |
+            ${{ matrix.java }}
+            21
+          cache: gradle
+      - name: Build and test both loaders
+        run: |
+          chmod +x ./gradlew
+          ./gradlew -PminecraftTarget=${{ matrix.minecraft }} clean build --stacktrace
+          test -f build/${{ matrix.minecraft }}/libs/*-fabric-${{ matrix.minecraft }}.jar
+          test -f build/${{ matrix.minecraft }}/libs/*-${{ matrix.loader }}-${{ matrix.minecraft }}.jar
+      - name: Upload port JARs
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: difficultyex-${{ matrix.minecraft }}-jars
+          path: build/${{ matrix.minecraft }}/libs/*.jar
+          if-no-files-found: error
+          retention-days: 14

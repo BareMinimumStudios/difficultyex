@@ -13,6 +13,12 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 class DifficultyExConfigSyncMetadataTest {
+    private val target = System.getProperty("difficultyex.target", "1.21.1")
+    private val output = if (target == "1.21.1") "build" else "build/$target"
+    private val suffix = target.replace(".", "")
+    private val fabricLoader = "fabric$suffix"
+    private val otherLoader = if (target == "1.20.1") "forge$suffix" else "neoforge$suffix"
+
     private val nonSyncDescriptor = "Lme/fzzyhmstrs/fzzy_config/annotations/NonSync;"
     private val clientFields = setOf(
         "nameplatesEnabled",
@@ -36,7 +42,7 @@ class DifficultyExConfigSyncMetadataTest {
     private data class FieldMetadata(val descriptor: String, val annotations: Set<String>)
     private fun metadata(loader: String): Map<String, FieldMetadata> {
         val file = Path.of(
-            "build", "classes", "kotlin", loader,
+            output, "classes", "kotlin", loader,
             "dev", "pokesmells", "difficultyex", "DifficultyExConfig.class"
         )
         assertTrue(Files.isRegularFile(file), "Missing $loader config bytecode; compile the loader before tests")
@@ -66,8 +72,8 @@ class DifficultyExConfigSyncMetadataTest {
 
     @Test
     fun nameplatePreferencesHaveKotlinPropertyAnnotationsForFzzyReflection() {
-        for (loader in listOf("fabric1211", "neoforge1211")) {
-            val file = Path.of("build", "classes", "kotlin", loader,
+        for (loader in listOf(fabricLoader, otherLoader)) {
+            val file = Path.of(output, "classes", "kotlin", loader,
                 "dev", "pokesmells", "difficultyex", "DifficultyExConfig.class")
             val properties = mutableSetOf<String>()
             ClassReader(Files.readAllBytes(file)).accept(object : ClassVisitor(Opcodes.ASM9) {
@@ -89,9 +95,9 @@ class DifficultyExConfigSyncMetadataTest {
     }
 
     @Test
-    fun fabricAndNeoForgeFieldsHaveIdenticalTypesAndNames() {
-        val fabric = metadata("fabric1211")
-        val neoforge = metadata("neoforge1211")
+    fun bothLoadersFieldsHaveIdenticalTypesAndNames() {
+        val fabric = metadata(fabricLoader)
+        val neoforge = metadata(otherLoader)
         assertEquals(fabric.keys, neoforge.keys, "Loader config field names have diverged")
         assertEquals(fabric.mapValues { it.value.descriptor },
             neoforge.mapValues { it.value.descriptor }, "Loader config field types have diverged")
@@ -100,7 +106,7 @@ class DifficultyExConfigSyncMetadataTest {
 
     @Test
     fun nameplatePreferencesAreNonSyncOnBothLoaderBytecodes() {
-        for (loader in listOf("fabric1211", "neoforge1211")) {
+        for (loader in listOf(fabricLoader, otherLoader)) {
             val fields = metadata(loader)
             val actual = fields.filterValues { nonSyncDescriptor in it.annotations }.keys
             assertEquals(clientFields, actual, "Incorrect client-local @NonSync fields in $loader")
@@ -109,7 +115,7 @@ class DifficultyExConfigSyncMetadataTest {
 
     @Test
     fun everyProgressionAndRuleFieldRemainsServerSyncedOnBothLoaders() {
-        for (loader in listOf("fabric1211", "neoforge1211")) {
+        for (loader in listOf(fabricLoader, otherLoader)) {
             val fields = metadata(loader)
             for (field in serverFields) {
                 val info = fields[field]

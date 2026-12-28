@@ -10,16 +10,20 @@ import kotlin.test.assertTrue
 
 class DifficultyExPackagedMetadataTest {
     @Test
-    fun neoForgeMinecraftRangeParsesAndExcludesOtherReleases() {
-        val lines = Files.readAllLines(Path.of("build", "generated", "metadata", "neoforge1211",
-            "main", "META-INF", "neoforge.mods.toml"))
+    fun minecraftRangeParsesAndExcludesOtherReleases() {
+        val target = System.getProperty("difficultyex.target", "1.21.1")
+        val output = if (target == "1.21.1") "build" else "build/$target"
+        val forge = target == "1.20.1"
+        val loader = (if (forge) "forge" else "neoforge") + target.replace(".", "")
+        val lines = Files.readAllLines(Path.of(output, "generated", "metadata", loader,
+            "main", "META-INF", if (forge) "mods.toml" else "neoforge.mods.toml"))
         val dependency = lines.indexOfFirst { it.trim() == "modId = \"minecraft\"" }
         assertTrue(dependency >= 0, "Missing Minecraft dependency")
         val spec = lines.drop(dependency + 1).first { it.startsWith("versionRange = ") }
             .substringAfter('"').substringBefore('"')
         val range = VersionRange.createFromVersionSpec(spec)
-        assertTrue(range.containsVersion(DefaultArtifactVersion("1.21.1")))
-        for (unsupported in listOf("1.21", "1.21.2", "1.22")) {
+        assertTrue(range.containsVersion(DefaultArtifactVersion(target)))
+        for (unsupported in listOf("1.20", "1.20.2", "1.21", "1.21.2", "26.2", "26.3.1")) {
             assertFalse(range.containsVersion(DefaultArtifactVersion(unsupported)), "Accepted $unsupported")
         }
     }

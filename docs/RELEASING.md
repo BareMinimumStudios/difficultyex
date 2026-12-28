@@ -2,6 +2,8 @@
 
 [Documentation](README.md) · [Changelog](../CHANGELOG.md)
 
+The publish workflow targets **Minecraft 1.21.1**. The build workflow produces separate 1.20.1 and 26.3 artifacts for testing. Dispatching publish does not upload those four files.
+
 1. Set the mod version in gradle.properties. Add the matching dated entry below Unreleased in CHANGELOG.md and group changes by category.
 2. Build both loaders and run the preflight below with Python 3.11 or newer. It generates build/release/notes.md from the current version entry.
 3. Set MODRINTH_TOKEN and CURSEFORGE_TOKEN in repository secrets.
