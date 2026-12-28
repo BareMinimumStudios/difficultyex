@@ -2,5 +2,5 @@
 <rect width="100%" height="100%" fill="#221c18"/>
 <rect x="20" y="20" width="1580" height="500" fill="none" stroke="#825734" stroke-width="3"/>
 <image xlink:href="difficultyex-mark.svg" x="52" y="49" width="432" height="432"/>
-<text x="502" y="317" fill="#f9dfac" font-family="Georgia" font-size="151" font-weight="bold">Difficulty EX</text>
+<text x="520" y="317" fill="#f9dfac" font-family="Georgia" font-size="143" letter-spacing="10" font-weight="bold">DifficultyEx</text>
 </svg>

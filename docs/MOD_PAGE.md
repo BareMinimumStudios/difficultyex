@@ -1,5 +1,5 @@
 <p align="center">
-<img src="https://raw.githubusercontent.com/BareMinimumStudios/difficultyex/1.21.1/docs/assets/difficultyex-header.webp" alt="Difficulty EX" width="100%">
+<img src="https://raw.githubusercontent.com/BareMinimumStudios/difficultyex/1.21.1/docs/assets/difficultyex-header.webp" alt="DifficultyEx" width="100%">
 </p>
 
 <p align="center">

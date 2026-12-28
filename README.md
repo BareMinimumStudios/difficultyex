@@ -1,5 +1,5 @@
 <p align="center">
-<img src="docs/assets/difficultyex-header.webp" alt="Difficulty EX" width="100%">
+<img src="docs/assets/difficultyex-header.webp" alt="DifficultyEx" width="100%">
 </p>
 
 <p align="center">
