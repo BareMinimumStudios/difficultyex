@@ -2,7 +2,7 @@
 
 [Documentation](README.md) · [Changelog](../CHANGELOG.md) · [Prepare or publish](https://github.com/BareMinimumStudios/difficultyex/actions/workflows/publish.yml)
 
-Run **Prepare or publish** manually on the **1.21.1** branch. Choose one Minecraft version per run. A normal push builds the mod without publishing it.
+Run **Prepare or publish** manually on the **main** branch. Choose one Minecraft version per run. A normal push builds the mod without publishing it.
 
 | Minecraft | Storefront loaders | Java |
 | --- | --- | --- |

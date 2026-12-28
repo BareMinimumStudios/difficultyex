@@ -1,13 +1,13 @@
 <p align="center">
-<img src="https://raw.githubusercontent.com/BareMinimumStudios/difficultyex/1.21.1/docs/assets/difficultyex-header.webp" alt="DifficultyEx" width="100%">
+<img src="https://raw.githubusercontent.com/BareMinimumStudios/difficultyex/main/docs/assets/difficultyex-header.webp" alt="DifficultyEx" width="100%">
 </p>
 
 <p align="center">
-<a href="https://modrinth.com/mod/qdJ4GLvL"><img src="https://raw.githubusercontent.com/BareMinimumStudios/difficultyex/1.21.1/docs/assets/modrinth.webp" width="126" height="30" alt="Modrinth"></a>
-<a href="https://www.curseforge.com/minecraft/mc-mods/difficultyex"><img src="https://raw.githubusercontent.com/BareMinimumStudios/difficultyex/1.21.1/docs/assets/curseforge.webp" width="145" height="30" alt="CurseForge"></a>
-<a href="https://github.com/BareMinimumStudios/difficultyex/blob/1.21.1/docs/README.md"><img src="https://raw.githubusercontent.com/BareMinimumStudios/difficultyex/1.21.1/docs/assets/guide.webp" width="97" height="30" alt="Guide"></a>
-<a href="https://github.com/BareMinimumStudios/difficultyex"><img src="https://raw.githubusercontent.com/BareMinimumStudios/difficultyex/1.21.1/docs/assets/source.webp" width="108" height="30" alt="Source"></a>
-<a href="https://discord.com/invite/pcRw79hwey"><img src="https://raw.githubusercontent.com/BareMinimumStudios/difficultyex/1.21.1/docs/assets/community.webp" width="144" height="30" alt="Community"></a>
+<a href="https://modrinth.com/mod/qdJ4GLvL"><img src="https://raw.githubusercontent.com/BareMinimumStudios/difficultyex/main/docs/assets/modrinth.webp" width="126" height="30" alt="Modrinth"></a>
+<a href="https://www.curseforge.com/minecraft/mc-mods/difficultyex"><img src="https://raw.githubusercontent.com/BareMinimumStudios/difficultyex/main/docs/assets/curseforge.webp" width="145" height="30" alt="CurseForge"></a>
+<a href="https://github.com/BareMinimumStudios/difficultyex/blob/main/docs/README.md"><img src="https://raw.githubusercontent.com/BareMinimumStudios/difficultyex/main/docs/assets/guide.webp" width="97" height="30" alt="Guide"></a>
+<a href="https://github.com/BareMinimumStudios/difficultyex"><img src="https://raw.githubusercontent.com/BareMinimumStudios/difficultyex/main/docs/assets/source.webp" width="108" height="30" alt="Source"></a>
+<a href="https://discord.com/invite/pcRw79hwey"><img src="https://raw.githubusercontent.com/BareMinimumStudios/difficultyex/main/docs/assets/community.webp" width="144" height="30" alt="Community"></a>
 </p>
 
 <p align="center"><strong>Minecraft 1.20.1 · 1.21.1 · 26.3 | Fabric · Forge · NeoForge</strong></p>
@@ -73,7 +73,7 @@ Use the same game version and loader on the server and every client. Install [Pl
 - **Fabric** also needs [Fabric API](https://modrinth.com/mod/P7dR8mSH) and [Fabric Language Kotlin](https://modrinth.com/mod/Ha28R6CL).
 - **Forge and NeoForge** need the matching complete [Kotlin for Forge](https://modrinth.com/mod/kotlin-for-forge) distribution.
 
-[Installation guide and tested versions](https://github.com/BareMinimumStudios/difficultyex/blob/1.21.1/docs/INSTALLATION.md)
+[Installation guide and tested versions](https://github.com/BareMinimumStudios/difficultyex/blob/main/docs/INSTALLATION.md)
 
 ## Configuration and commands
 
@@ -81,12 +81,12 @@ Edit `config/difficultyex/config.json5` while the game or server is stopped, the
 
 Operators with permission level 2 can use `/difficultyex validate` to check settings, `/difficultyex inspect <target>` to see its ID, level, stats, and active health modifier, and `/difficultyex set <target> <level>` to change its level while preserving its health percentage.
 
-[Configuration and examples](https://github.com/BareMinimumStudios/difficultyex/blob/1.21.1/docs/CONFIGURATION.md) · [Operator commands](https://github.com/BareMinimumStudios/difficultyex/blob/1.21.1/docs/COMMANDS.md) · [Changelog](https://github.com/BareMinimumStudios/difficultyex/blob/1.21.1/CHANGELOG.md) · [Discord](https://discord.gg/pcRw79hwey) · [License](https://github.com/BareMinimumStudios/difficultyex/blob/1.21.1/LICENSE)
+[Configuration and examples](https://github.com/BareMinimumStudios/difficultyex/blob/main/docs/CONFIGURATION.md) · [Operator commands](https://github.com/BareMinimumStudios/difficultyex/blob/main/docs/COMMANDS.md) · [Changelog](https://github.com/BareMinimumStudios/difficultyex/blob/main/CHANGELOG.md) · [Discord](https://discord.gg/pcRw79hwey) · [License](https://github.com/BareMinimumStudios/difficultyex/blob/main/LICENSE)
 
 ## Sponsor
 
 <p align="center" style="text-align: center;">
-<a href="https://bisecthosting.com/bareminimum"><img src="https://raw.githubusercontent.com/BareMinimumStudios/difficultyex/1.21.1/docs/assets/sponsor.webp" alt="BisectHosting sponsor banner" width="837"></a>
+<a href="https://bisecthosting.com/bareminimum"><img src="https://raw.githubusercontent.com/BareMinimumStudios/difficultyex/main/docs/assets/sponsor.webp" alt="BisectHosting sponsor banner" width="837"></a>
 </p>
 
 Use code **`bareminimum`** to get **25% off your first month**!

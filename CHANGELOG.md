@@ -78,7 +78,7 @@ All notable changes to DifficultyEx are documented here. This project follows
 
 - Fixed Crunch missing from the packaged mod.
 
-[Unreleased]: https://github.com/BareMinimumStudios/difficultyex/compare/v1.1.3%2B1.21.1...1.21.1
+[Unreleased]: https://github.com/BareMinimumStudios/difficultyex/compare/v1.1.3%2B1.21.1...main
 [1.1.3]: https://github.com/BareMinimumStudios/difficultyex/releases/tag/v1.1.3%2B1.21.1
 [1.1.2]: https://github.com/BareMinimumStudios/difficultyex/releases/tag/1.1.2%2B1.21.1
 [1.1.1]: https://github.com/BareMinimumStudios/difficultyex/releases/tag/1.1.1%2B1.21.1

@@ -38,7 +38,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/1.21.1'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.version.outputs.value }}
