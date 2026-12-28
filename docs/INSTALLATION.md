@@ -10,15 +10,15 @@ These are the dependency versions pinned by this branch, not a promise that ever
 
 | Dependency | Version | Fabric | NeoForge |
 | --- | --- | --- | --- |
-| [PlayerEx](https://modrinth.com/mod/4UKlJSdk) | 5.0.1 | Required | Required |
-| [Data Attributes](https://modrinth.com/mod/KCGxOJsE) | 3.0.0 | Required | Required |
-| [Fzzy Config](https://modrinth.com/mod/VSNURh3q) | 0.7.7 for the loader | Required | Required |
-| [Remnant](https://modrinth.com/mod/oLPaySSb) | 3.0.0 | Bundled in pinned PlayerEx | Bundled in pinned PlayerEx |
+| [PlayerEx](https://modrinth.com/mod/4UKlJSdk) | 5.2.0 | Required | Required |
+| [Data Attributes](https://modrinth.com/mod/KCGxOJsE) | 3.2.0 | Required | Required |
+| [Fzzy Config](https://modrinth.com/mod/hYykXjDp) | 0.7.7 for the loader | Required | Required |
+| [Remnant](https://modrinth.com/mod/oLPaySSb) | 3.0.1 | Bundled in pinned PlayerEx | Bundled in pinned PlayerEx |
 | [Fabric API](https://modrinth.com/mod/P7dR8mSH) | 0.116.15+1.21.1 | Required | Not used |
 | [Fabric Language Kotlin](https://modrinth.com/mod/Ha28R6CL) | 1.13.7+kotlin.2.2.21 | Required | Not used |
 | [Kotlin for Forge](https://modrinth.com/mod/kotlin-for-forge) | 5.11.0 complete distribution | Not used | Required |
 
-Remnant must be present at runtime; the pinned PlayerEx download supplies it as a nested JAR. Development dependencies also declare it explicitly. Crunch is bundled. owo-lib is no longer required by DifficultyEx.
+Remnant must be present at runtime; the pinned PlayerEx download supplies it as a nested JAR. Development builds compile against Remnant 3.1.0. Crunch is bundled. owo-lib is no longer required by DifficultyEx.
 
 Fabric requires Loader **0.20 or newer**; **0.20.1** is tested. NeoForge **21.1.256** is tested. Use matching loader files.
 

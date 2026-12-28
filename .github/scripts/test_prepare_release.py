@@ -10,6 +10,16 @@ from prepare_release import NOTES_PATH, prepare, verify
 
 
 class ReleasePreflightTest(unittest.TestCase):
+    def test_fzzy_config_on_both_loaders(self):
+        workflow = Path(__file__).resolve().parents[1] / "workflows" / "publish.yml"
+        lines = workflow.read_text(encoding="utf-8").splitlines()
+        expected = "fzzy-config(required){modrinth:hYykXjDp}{curseforge:1005914}"
+        for loader in ("Fabric", "NeoForge"):
+            start = lines.index(f"      - name: Publish {loader}") + 1
+            end = next(i for i in range(start, len(lines)) if lines[i].startswith("      - name:"))
+            dependencies = [line.strip() for line in lines[start:end] if "fzzy-config(" in line]
+            self.assertEqual(dependencies, [expected], loader)
+
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory()
         self.addCleanup(self.directory.cleanup)

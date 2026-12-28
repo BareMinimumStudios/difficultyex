@@ -78,7 +78,7 @@ jobs:
           dependencies: |
             fabric-api(required){modrinth:P7dR8mSH}{curseforge:306612}
             fabric-language-kotlin(required){modrinth:Ha28R6CL}{curseforge:308769}
-            fzzy-config(required){modrinth:VSNURh3q}{curseforge:1005914}
+            fzzy-config(required){modrinth:hYykXjDp}{curseforge:1005914}
             playerex(required){modrinth:4UKlJSdk}{curseforge:958325}
             data-attributes(required){modrinth:KCGxOJsE}{curseforge:955929}
             remnant(required){modrinth:oLPaySSb}{curseforge:1019391}
@@ -103,7 +103,7 @@ jobs:
           java: 21
           dependencies: |
             kotlin-for-forge(required){modrinth:kotlin-for-forge}{curseforge:351264}
-            fzzy-config(required){modrinth:VSNURh3q}{curseforge:1005914}
+            fzzy-config(required){modrinth:hYykXjDp}{curseforge:1005914}
             playerex(required){modrinth:4UKlJSdk}{curseforge:958325}
             data-attributes(required){modrinth:KCGxOJsE}{curseforge:955929}
             remnant(required){modrinth:oLPaySSb}{curseforge:1019391}

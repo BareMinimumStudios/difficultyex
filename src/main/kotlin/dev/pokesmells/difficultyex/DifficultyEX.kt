@@ -64,7 +64,11 @@ object DifficultyEx {
         val upper = cfg.averageIncrement.coerceIn(0, 1000000)
         var result = (mean.toLong() + (-lower..upper).random()).coerceIn(1, Int.MAX_VALUE.toLong()).toInt()
         val dimension = world.dimension().location().toString()
-        val biome = world.getBiome(mob.blockPosition()).unwrapKey().orElse(null)?.location()?.toString()
+        val biome = if (cfg.biomeStartingLevels.isEmpty() && cfg.biomeMaximumLevels.isEmpty()) {
+            null
+        } else {
+            world.getBiome(mob.blockPosition()).unwrapKey().orElse(null)?.location()?.toString()
+        }
         val matchingStructures = DifficultyStructureRules.applicableIds(world, mob, cfg)
         val minimums = mutableListOf<Int>()
         val maximums = mutableListOf<Int>()

@@ -6,6 +6,18 @@ All notable changes to DifficultyEx are documented here. This project follows
 
 ## [Unreleased]
 
+## [1.1.3] - 2026-12-28
+
+### Changed
+
+- Build against PlayerEx 5.2.0, Data Attributes 3.2.0 and Remnant 3.1.0. PlayerEx includes the required Remnant 3.0.1.
+- Skip biome lookups when no biome level limits are configured.
+- Give DifficultyEx a skull-marked version of the PlayerEx book icon.
+
+### Fixed
+
+- Correct the Modrinth dependency and installation links for Fzzy Config. The previous links pointed to C2ME.
+
 ## [1.1.2] - 2026-12-17
 
 ### Added
@@ -61,7 +73,8 @@ All notable changes to DifficultyEx are documented here. This project follows
 
 - Fixed Crunch missing from the packaged mod.
 
-[Unreleased]: https://github.com/BareMinimumStudios/difficultyex/compare/1.1.2%2B1.21.1...1.21.1
+[Unreleased]: https://github.com/BareMinimumStudios/difficultyex/compare/1.1.3%2B1.21.1...1.21.1
+[1.1.3]: https://github.com/BareMinimumStudios/difficultyex/releases/tag/1.1.3%2B1.21.1
 [1.1.2]: https://github.com/BareMinimumStudios/difficultyex/releases/tag/1.1.2%2B1.21.1
 [1.1.1]: https://github.com/BareMinimumStudios/difficultyex/releases/tag/1.1.1%2B1.21.1
 [1.1.0]: https://www.curseforge.com/minecraft/mc-mods/difficultyex/files/all

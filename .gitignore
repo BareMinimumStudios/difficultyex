@@ -17,6 +17,7 @@ out
 gen
 run
 .gradle
+.kotlin/
 **/build/
 !src/**/build/
 gradle-app.setting
