@@ -10,6 +10,8 @@
 <a href="https://discord.com/invite/pcRw79hwey"><img src="docs/assets/community.webp" width="144" height="30" alt="Community"></a>
 </p>
 
+<p align="center"><strong>Minecraft 1.20.1, 1.21.1 &amp; 26.3 · Fabric, Forge &amp; NeoForge · Client &amp; Server</strong></p>
+
 ## Mob levels that follow your players
 
 DifficultyEx uses **PlayerEx levels** to set the difficulty of newly spawned mobs. You can keep the starting plains easy, make the Nether dangerous from the first portal, or give a single boss its own level range.
