@@ -1,39 +1,35 @@
-<p align="center">
+<p align="center" style="text-align: center;">
 <img src="https://raw.githubusercontent.com/BareMinimumStudios/difficultyex/main/docs/assets/difficultyex-header.webp" alt="DifficultyEx" width="100%">
 </p>
 
-<p align="center">
-<a href="https://modrinth.com/mod/qdJ4GLvL"><img src="https://raw.githubusercontent.com/BareMinimumStudios/difficultyex/main/docs/assets/modrinth.webp" width="126" height="30" alt="Modrinth"></a>
-<a href="https://www.curseforge.com/minecraft/mc-mods/difficultyex"><img src="https://raw.githubusercontent.com/BareMinimumStudios/difficultyex/main/docs/assets/curseforge.webp" width="145" height="30" alt="CurseForge"></a>
-<a href="https://github.com/BareMinimumStudios/difficultyex/blob/main/docs/README.md"><img src="https://raw.githubusercontent.com/BareMinimumStudios/difficultyex/main/docs/assets/guide.webp" width="97" height="30" alt="Guide"></a>
-<a href="https://github.com/BareMinimumStudios/difficultyex"><img src="https://raw.githubusercontent.com/BareMinimumStudios/difficultyex/main/docs/assets/source.webp" width="108" height="30" alt="Source"></a>
-<a href="https://discord.com/invite/pcRw79hwey"><img src="https://raw.githubusercontent.com/BareMinimumStudios/difficultyex/main/docs/assets/community.webp" width="144" height="30" alt="Community"></a>
-</p>
+<div align="center" style="display: block; width: 100%; text-align: center;">
+<a style="display: inline-block; float: none;" href="https://modrinth.com/mod/qdJ4GLvL"><img src="https://raw.githubusercontent.com/BareMinimumStudios/difficultyex/main/docs/assets/modrinth.webp" width="126" height="30" alt="Modrinth"></a>
+<a style="display: inline-block; float: none;" href="https://www.curseforge.com/minecraft/mc-mods/difficultyex"><img src="https://raw.githubusercontent.com/BareMinimumStudios/difficultyex/main/docs/assets/curseforge.webp" width="145" height="30" alt="CurseForge"></a>
+<a style="display: inline-block; float: none;" href="https://github.com/BareMinimumStudios/difficultyex/blob/main/docs/README.md"><img src="https://raw.githubusercontent.com/BareMinimumStudios/difficultyex/main/docs/assets/guide.webp" width="97" height="30" alt="Guide"></a>
+<a style="display: inline-block; float: none;" href="https://github.com/BareMinimumStudios/difficultyex"><img src="https://raw.githubusercontent.com/BareMinimumStudios/difficultyex/main/docs/assets/source.webp" width="108" height="30" alt="Source"></a>
+<a style="display: inline-block; float: none;" href="https://discord.com/invite/pcRw79hwey"><img src="https://raw.githubusercontent.com/BareMinimumStudios/difficultyex/main/docs/assets/community.webp" width="144" height="30" alt="Community"></a>
+</div>
 
-<p align="center"><strong>Minecraft 1.20.1 · 1.21.1 · 26.3 | Fabric · Forge · NeoForge</strong></p>
+## Mob levels that follow your players
 
-<p align="center">
-<a href="https://github.com/BareMinimumStudios/difficultyex/issues"><img src="https://img.shields.io/github/issues/BareMinimumStudios/difficultyex?style=for-the-badge&amp;labelColor=191815&amp;color=9B3526" alt="Report an issue" height="28"></a>
-<a href="https://github.com/BareMinimumStudios/difficultyex/forks"><img src="https://img.shields.io/github/forks/BareMinimumStudios/difficultyex?style=for-the-badge&amp;labelColor=191815&amp;color=1D714B" alt="Forks" height="28"></a>
-<a href="https://github.com/BareMinimumStudios/difficultyex/stargazers"><img src="https://img.shields.io/github/stars/BareMinimumStudios/difficultyex?style=for-the-badge&amp;labelColor=191815&amp;color=795006" alt="Stars" height="28"></a>
-</p>
+DifficultyEx uses **PlayerEx levels** to set the difficulty of newly spawned mobs. You can keep the starting plains easy, make the Nether dangerous from the first portal, or give a single boss its own level range.
 
-**How dangerous should the trip through the portal be?** With DifficultyEx, a zombie near spawn can grow with nearby players while a zombie in the Nether starts at level 20. Your server sets the rules. Each player chooses how much of the mob’s level and health to see.
+By default, the server counts players within 100 blocks and skips spectators. It applies your formula to each player’s level, averages the results, then varies the result by up to three levels. Once assigned, a mob keeps its level when players leave or the server restarts.
 
-## Where does level 20 come from?
+## Give the Nether a level range
 
-When a new mob loads, DifficultyEx applies your formula to each nearby player’s PlayerEx level and averages the results. Spectators are excluded. By default, players within 100 blocks count and the result can vary by up to three levels in either direction.
+Two players at levels 10 and 20 give a nearby mob an average of 15. With the default variation, it rolls a level from 12 to 18. Set the Nether minimum to 20 and every one of those rolls becomes **level 20**.
 
-For example, players at levels 10 and 20 give a starting average of 15. With the default variation, the mob rolls 12–18. A Nether minimum of 20 raises any of those rolls to 20. The mob keeps its level when players leave or the server restarts.
+To keep Nether mobs between levels 20 and 60, merge these entries into the existing maps in `config/difficultyex/config.json5`.
 
-## What changes when a mob levels up?
+```json5
+dimensionStartingLevels: { "minecraft:the_nether": 20 },
+dimensionMaximumLevels: { "minecraft:the_nether": 60 },
+```
 
-- **Area difficulty.** Set floors and caps by dimension, biome, loaded structure, or mob ID. The highest floor and lowest cap apply. The cap wins if they conflict.
-- **Mob exceptions.** Exclude a whole group with `mobBlacklist`, then use `forceScaling` to let selected mobs in that group scale normally.
-- **Combat and rewards.** Adjust maximum health, armor, melee attack damage, and base XP independently.
-- **Personal nameplates.** Choose level text, a ten-segment health bar, and numeric HP independently. Each player can limit the range, show only hostile mobs, or hide specific types.
+You can also set limits by biome, loaded structure or mob ID. When several rules apply, the highest minimum and lowest maximum win. If the minimum exceeds the maximum, the maximum takes priority.
 
-## What does a level change in a fight?
+## Combat and XP
 
 With the default rates, each level adds 8% of base health and armor, and 10% of base attack damage and XP. The bonuses add up against the base value. A mob with 20 HP and a reward of 5 XP looks like this before other mods or enchantments change the result.
 
@@ -45,11 +41,11 @@ With the default rates, each level adds 8% of base health and armor, and 10% of 
 
 Want tougher fights without longer health bars? Set `healthPerLevel` to `0` and keep `damagePerLevel` at `0.1`. A mob with no base armor still has no armor after a percentage bonus.
 
-## Can two players use different nameplates?
+## Personal nameplates
 
-Yes. One player can show a level, a ten-segment bar and HP within 20 blocks. Another can show only the level of nearby hostile mobs. Open `/configure difficultyex`, turn on `nameplateHostileOnly`, and turn off `nameplateShowHealth` and `nameplateShowHealthText`. Select **Changes > Apply Changes**. Your choices leave everyone else’s display and the server’s combat rules alone.
+One player can show a level, a ten-segment bar and HP within 20 blocks. Another can show only the level of nearby hostile mobs. Open `/configure difficultyex`, turn on `nameplateHostileOnly`, and turn off `nameplateShowHealth` and `nameplateShowHealthText`. Select **Changes > Apply Changes**. Your choices leave everyone else’s display and the server’s combat rules alone.
 
-## Can I scale just one boss?
+## Scale a single boss
 
 To scale Ignis while excluding other Cataclysm mobs, merge these entries into the existing settings. They apply to new level assignments.
 
@@ -79,9 +75,13 @@ Use the same game version and loader on the server and every client. Install [Pl
 
 Edit `config/difficultyex/config.json5` while the game or server is stopped, then restart. In game, use `/configure difficultyex` and select **Changes > Apply Changes**. The server controls scaling, and each client controls its nameplates.
 
-Operators with permission level 2 can use `/difficultyex validate` to check settings, `/difficultyex inspect <target>` to see its ID, level, stats, and active health modifier, and `/difficultyex set <target> <level>` to change its level while preserving its health percentage.
+Operators with permission level 2 can check a mob in game.
 
-[Configuration and examples](https://github.com/BareMinimumStudios/difficultyex/blob/main/docs/CONFIGURATION.md) · [Operator commands](https://github.com/BareMinimumStudios/difficultyex/blob/main/docs/COMMANDS.md) · [Changelog](https://github.com/BareMinimumStudios/difficultyex/blob/main/CHANGELOG.md) · [Discord](https://discord.gg/pcRw79hwey) · [License](https://github.com/BareMinimumStudios/difficultyex/blob/main/LICENSE)
+- `/difficultyex validate` checks the active rules and formula.
+- `/difficultyex inspect <target>` shows the mob’s ID, level, stats and health modifier.
+- `/difficultyex set <target> <level>` changes its level while keeping the same percentage of health.
+
+[Report an issue](https://github.com/BareMinimumStudios/difficultyex/issues) · [Configuration and examples](https://github.com/BareMinimumStudios/difficultyex/blob/main/docs/CONFIGURATION.md) · [Operator commands](https://github.com/BareMinimumStudios/difficultyex/blob/main/docs/COMMANDS.md) · [Changelog](https://github.com/BareMinimumStudios/difficultyex/blob/main/CHANGELOG.md) · [Discord](https://discord.gg/pcRw79hwey) · [License](https://github.com/BareMinimumStudios/difficultyex/blob/main/LICENSE)
 
 ## Sponsor
 
