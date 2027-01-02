@@ -18,6 +18,13 @@ class ReleasePreflightTest(unittest.TestCase):
         self.assertEqual(dependencies, [expected])
         self.assertIn("        loader: ${{ fromJSON(needs.build.outputs.loaders) }}", lines)
 
+    def test_storefront_uses_remnant_bundled_by_playerex(self):
+        workflow = Path(__file__).resolve().parents[1] / "workflows" / "publish.yml"
+        text = workflow.read_text(encoding="utf-8")
+        self.assertIn("playerex(required){modrinth:4UKlJSdk}{curseforge:958325}", text)
+        self.assertIn("data-attributes(required){modrinth:KCGxOJsE}{curseforge:955929}", text)
+        self.assertNotIn("remnant(required)", text)
+
     def test_loader_selection(self):
         for mc, java, other in (("1.20.1", 17, "forge"), ("1.21.1", 21, "neoforge"), ("26.3", 25, "neoforge")):
             self.assertEqual(resolve(mc), (java, ("fabric", other)))

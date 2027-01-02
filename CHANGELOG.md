@@ -6,6 +6,17 @@ All notable changes to DifficultyEx are documented here. This project follows
 
 ## [Unreleased]
 
+## [1.1.4] - 2027-01-02
+
+### Changed
+
+- Require PlayerEx 5.3.0 and its bundled Remnant 3.1.1 on all six builds. Data Attributes 3.2.0 remains the minimum.
+- Use the same dependency versions across all three Minecraft targets.
+
+### Fixed
+
+- Stop requesting a separate Remnant download from Modrinth and CurseForge. PlayerEx supplies it.
+
 ## [1.1.3] - 2026-12-28
 
 ### Added
@@ -78,7 +89,8 @@ All notable changes to DifficultyEx are documented here. This project follows
 
 - Fixed Crunch missing from the packaged mod.
 
-[Unreleased]: https://github.com/BareMinimumStudios/difficultyex/compare/v1.1.3%2B1.21.1...main
+[Unreleased]: https://github.com/BareMinimumStudios/difficultyex/compare/v1.1.4%2B1.21.1...main
+[1.1.4]: https://github.com/BareMinimumStudios/difficultyex/releases/tag/v1.1.4%2B1.21.1
 [1.1.3]: https://github.com/BareMinimumStudios/difficultyex/releases/tag/v1.1.3%2B1.21.1
 [1.1.2]: https://github.com/BareMinimumStudios/difficultyex/releases/tag/1.1.2%2B1.21.1
 [1.1.1]: https://github.com/BareMinimumStudios/difficultyex/releases/tag/1.1.1%2B1.21.1

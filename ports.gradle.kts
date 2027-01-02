@@ -11,8 +11,8 @@ val other = if (modern) "neoforge" else "forge"
 val fapi = if (modern) "0.168.0+26.3" else "0.92.12+1.20.1"
 val flk = if (modern) "1.14.4+kotlin.2.5.0" else "1.13.7+kotlin.2.2.21"
 val kff = if (modern) "6.5.0" else "4.13.0"
-val remFab = "maven.modrinth:oLPaySSb:" + if (modern) "fYkK4e5c" else "v6kjij5d"
-val remOther = "maven.modrinth:oLPaySSb:" + if (modern) "jcovz3J7" else "jbXOQXa5"
+val remFab = "maven.modrinth:oLPaySSb:" + if (modern) "kwqkzJC3" else "n90Y4hEQ"
+val remOther = "maven.modrinth:oLPaySSb:" + if (modern) "AIFfhX53" else "A4Oqf0R3"
 group = providers.gradleProperty("maven_group").get()
 version = providers.gradleProperty("mod_version").get()
 layout.buildDirectory.set(layout.projectDirectory.dir("build/$mc"))
@@ -45,9 +45,9 @@ cloche {
         icon = "assets/difficultyex/icon.png"
         dependencies {
             dependency { modId = "minecraft"; version { start = mc; end = if (modern) "26.3.1" else "1.20.2"; endExclusive = true } }
-            dependency { modId = "playerex"; version("5.2.0") }
-            dependency { modId = "data_attributes"; version("3.2.0") }
-            dependency { modId = "remnant"; version("3.1.0") }
+            dependency { modId = "playerex"; version(libs.versions.playerex.get()) }
+            dependency { modId = "data_attributes"; version(libs.versions.data.attributes.get()) }
+            dependency { modId = "remnant"; version(libs.versions.remnant.get()) }
             dependency { modId = "fzzy_config"; version("0.7.7") }
         }
     }
@@ -67,7 +67,7 @@ cloche {
             modImplementation(if (modern) "me.fzzyhmstrs:fzzy_config:0.7.7+fix3+26.3" else "maven.modrinth:fzzy-config:JHYH0fYB")
             modImplementation("maven.modrinth:KCGxOJsE:" + if (modern) "Pe65JV0N" else "nbma3txX")
             modImplementation(remFab)
-            modImplementation("maven.modrinth:4UKlJSdk:" + if (modern) "F0h2QdVe" else "5cAH5EUL")
+            modImplementation("maven.modrinth:4UKlJSdk:" + if (modern) "eWUiUpI6" else "vZ9QO7xw")
             implementation("blue.endless:jankson:1.2.3")
             runtimeOnly("net.peanuuutz.tomlkt:tomlkt-jvm:0.3.7")
             implementation(libs.crunch); include(libs.crunch); compileOnly(libs.mixinextras)
@@ -90,7 +90,7 @@ cloche {
             modImplementation("me.fzzyhmstrs:fzzy_config:0.7.7+fix3+26.3+neoforge")
             modImplementation("maven.modrinth:KCGxOJsE:1K0h5dWT")
             modImplementation(remOther)
-            modImplementation("maven.modrinth:4UKlJSdk:" + if (modern) "6j44ndBk" else "MdbqejOu")
+            modImplementation("maven.modrinth:4UKlJSdk:" + if (modern) "VP3Cv8ul" else "YS4YLioR")
             implementation("blue.endless:jankson:1.2.3")
             runtimeOnly("net.peanuuutz.tomlkt:tomlkt-jvm:0.3.7")
             implementation(libs.crunch); include(libs.crunch); compileOnly(libs.mixinextras)
@@ -112,7 +112,7 @@ cloche {
             modImplementation("maven.modrinth:fzzy-config:53kg5uoF")
             modImplementation("maven.modrinth:KCGxOJsE:5ntNG904")
             modImplementation(remOther)
-            modImplementation("maven.modrinth:4UKlJSdk:" + if (modern) "6j44ndBk" else "MdbqejOu")
+            modImplementation("maven.modrinth:4UKlJSdk:" + if (modern) "VP3Cv8ul" else "YS4YLioR")
             implementation("blue.endless:jankson:1.2.3")
             runtimeOnly("net.peanuuutz.tomlkt:tomlkt-jvm:0.3.7")
             implementation(libs.crunch); include(libs.crunch); compileOnly(libs.mixinextras)

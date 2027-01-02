@@ -66,7 +66,7 @@ The exception still follows your level limits and stat rates. It works with Mine
 | 1.21.1 | Fabric or NeoForge | 21 |
 | 26.3 | Fabric or NeoForge | 25 |
 
-Use the same game version and loader on the server and every client. Install [PlayerEx 5.2.0](https://modrinth.com/mod/4UKlJSdk), [Data Attributes 3.2.0](https://modrinth.com/mod/KCGxOJsE), and [Fzzy Config](https://modrinth.com/mod/hYykXjDp) for that version. PlayerEx includes Remnant.
+Use the same game version and loader on the server and every client. Install [PlayerEx 5.3.0](https://modrinth.com/mod/4UKlJSdk), [Data Attributes 3.2.0](https://modrinth.com/mod/KCGxOJsE), and [Fzzy Config](https://modrinth.com/mod/hYykXjDp) for that version. PlayerEx bundles Remnant 3.1.1. Update PlayerEx on the server and every client together.
 
 - **Fabric** also needs [Fabric API](https://modrinth.com/mod/P7dR8mSH) and [Fabric Language Kotlin](https://modrinth.com/mod/Ha28R6CL).
 - **Forge and NeoForge** need the matching complete [Kotlin for Forge](https://modrinth.com/mod/kotlin-for-forge) distribution.

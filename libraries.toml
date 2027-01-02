@@ -12,8 +12,8 @@ fzzy-fabric = "0.7.7+1.21"
 fzzy-neoforge = "0.7.7+1.21+neoforge"
 mixin-extras = "0.5.3"
 crunch = "2.0.3"
-remnant = "3.0.1"
-playerex = "5.2.0"
+remnant = "3.1.1"
+playerex = "5.3.0"
 data-attributes = "3.2.0"
 
 [plugins]
@@ -27,9 +27,9 @@ fzzy-config-fabric = { module = "me.fzzyhmstrs:fzzy_config", version.ref = "fzzy
 fzzy-config-neoforge = { module = "me.fzzyhmstrs:fzzy_config", version.ref = "fzzy-neoforge" }
 mixinextras = { module = "io.github.llamalad7:mixinextras-common", version.ref = "mixin-extras" }
 crunch = { module = "com.github.Redempt:Crunch", version.ref = "crunch" }
-remnant-fabric = { module = "maven.modrinth:oLPaySSb", version = "hcOdol6I" }
-remnant-neoforge = { module = "maven.modrinth:oLPaySSb", version = "E6mHk4jK" }
+remnant-fabric = { module = "maven.modrinth:oLPaySSb", version = "ddFbV02C" }
+remnant-neoforge = { module = "maven.modrinth:oLPaySSb", version = "WAeAhZEr" }
 data-attributes-fabric = { module = "maven.modrinth:KCGxOJsE", version = "jB5KQs9M" }
 data-attributes-neoforge = { module = "maven.modrinth:KCGxOJsE", version = "f0aFmsRl" }
-playerex-fabric = { module = "maven.modrinth:4UKlJSdk", version = "bhJVtlQb" }
-playerex-neoforge = { module = "maven.modrinth:4UKlJSdk", version = "JSIwaRqA" }
+playerex-fabric = { module = "maven.modrinth:4UKlJSdk", version = "VY3dd0bk" }
+playerex-neoforge = { module = "maven.modrinth:4UKlJSdk", version = "uMCeNVC4" }
