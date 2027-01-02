@@ -18,6 +18,12 @@ version = providers.gradleProperty("mod_version").get()
 layout.buildDirectory.set(layout.projectDirectory.dir("build/$mc"))
 
 repositories {
+    if (!modern) {
+        // Forge Maven has intermittently missed this 1.20.1 mapping dependency on CI.
+        maven("https://maven.neoforged.net/releases") {
+            content { includeVersion("net.minecraftforge", "srgutils", "0.5.1") }
+        }
+    }
     cloche.librariesMinecraft()
     mavenCentral()
     cloche { main(); mavenFabric(); if (modern) { mavenNeoforgedMeta(); mavenNeoforged() } else mavenForge() }
